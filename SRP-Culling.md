@@ -35,19 +35,19 @@ CullingResults包含了经相机视锥裁剪后，可见的场景物体、灯光
     ]
     ```
 
-这些灯光信息，在渲染阶段，最终会输出到Shader中作为变量，参考`UnityShaderVariants.cginc`中的定义:
+    这些灯光信息，在渲染阶段，最终会输出到Shader中作为变量，参考`UnityShaderVariants.cginc`中的定义:
 
-```cg
-CBUFFER_START(UnityLighting)
+    ```cg
+    CBUFFER_START(UnityLighting)
 
-....
-half4 unity_LightColor[8];
-float4 unity_LightPosition[8]; 
-half4 unity_LightAtten[8];
-....
+    ....
+    half4 unity_LightColor[8];
+    float4 unity_LightPosition[8]; 
+    half4 unity_LightAtten[8];
+    ....
 
-CBUFFER_END
-```
+    CBUFFER_END
+    ```
 
 
 ## 物体裁剪
