@@ -135,5 +135,5 @@ A renderer can be used for all cameras or be overridden on a per-camera basis. I
 
 ## ForwardRenderer源码分析
 
-[参考下一篇](https://github.com/wlgys8/URPLearn/wiki/SRP-ForwardRender)
+[参考下一篇](https://github.com/wlgys8/URPLearn/wiki/URP-ForwardRender)
 

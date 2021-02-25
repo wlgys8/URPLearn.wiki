@@ -16,5 +16,7 @@ Constant Buffer 是GPU中的一处常量缓冲区。 Unity Shader中使用CBUFFE
 参考: 
 
 https://blogs.unity3d.com/2019/02/28/srp-batcher-speed-up-your-rendering/
+
 https://zhuanlan.zhihu.com/p/35830868
+
 https://zhuanlan.zhihu.com/p/137455866
