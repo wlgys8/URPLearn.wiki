@@ -24,15 +24,25 @@ $x_0x_1 + y_0y_1=0$
 
 于是向量的垂直关系在non-uniform scale之后就被破坏了。
 
+<img src="https://learnopengl.com/img/lighting/basic_lighting_normal_transformation.png">
+
 
 # 渲染中的引起的问题
 
-向量角度关系的破坏，会在渲染计算中引起严重的问题。考虑我们有一个模型，在模型空间中，法线垂直于平面。但是假如我们将模型进行non-uniform scale，那么当法线变换到世界坐标系中时，这种垂直关系就会被破坏，于是后续一切基于法线的光照计算就会出现问题。
+向量角度关系的破坏，会在渲染计算中引起严重的问题。考虑我们有一个模型，在模型空间中，法线垂直于平面。假如我们将模型进行non-uniform scale，那么当法线变换到世界坐标系中时，这种垂直关系就会被破坏，于是后续一切基于法线的光照计算就会出现问题。
+
+垂直关系破坏后引起错误的光照计算效果:
+
+<img src="https://catlikecoding.com/unity/tutorials/scriptable-render-pipeline/reflections/non-uniform-scaling/incorrect-shading.png">
+
+VS修正法线角度后，正确的光照计算效果:
+
+<img src="https://catlikecoding.com/unity/tutorials/scriptable-render-pipeline/reflections/non-uniform-scaling/correct-shading.png">
 
 我们自然希望进行non-uniform scale之后，法线依旧垂直模型平面。为了解决这个问题，我们需要为法线单独分配一个ObjectToWorld的变换矩阵。下面给出这个矩阵的推导过程。
 
 
-# MatrixObjectToWorldDir推导
+# MatrixObjectToWorldNormal推导
 
 假设v1和v2为模型空间中的两个顶点，令v = v1 - v2，n为与其垂直的法线。它们在模型空间中满足: dot(v,n) = 0
 
